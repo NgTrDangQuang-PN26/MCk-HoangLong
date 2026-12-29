@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="A personal universe — an evolving creative portfolio.">
+  <title>Personal Archive — A World in Progress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --void: #09090b;
+      --void-2: #101013;
+      --panel: #171619;
+      --red: #76151f;
+      --red-hot: #bc292d;
+      --ember: #e25832;
+      --bone: #e7dfd0;
+      --muted: #aaa39a;
+      --line: rgba(231,223,208,.19);
+      --mono: "IBM Plex Mono", monospace;
+      --sans: "Space Grotesk", sans-serif;
+      --display: "Archivo Black", Impact, sans-serif;
+      --max: 1240px;
+      --nav-h: 74px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; color: var(--bone); background: var(--void);
+      font-family: var(--sans); overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse at 80% 2%, rgba(110,15,26,.22), transparent 33rem),
+        radial-gradient(ellipse at 4% 40%, rgba(100,26,25,.11), transparent 30rem);
+    }
+    body::before {
+      content:""; position:fixed; inset:0; z-index:30; pointer-events:none; opacity:.12;
+      background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.055) 4px, transparent 5px);
+      mix-blend-mode:screen;
+    }
+    body::after {
+      content:""; position:fixed; inset:0; z-index:29; pointer-events:none; opacity:.09;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+    }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+    button, a { -webkit-tap-highlight-color:transparent; }
+    ::selection { background:var(--red-hot); color:#fff; }
+    .progress { position:fixed; inset:0 auto auto 0; height:2px; width:0; z-index:80; background:var(--ember); box-shadow:0 0 14px var(--ember); }
+    .boot {
+      position:fixed; inset:0; z-index:100; display:grid; place-items:center; background:var(--void);
+      transition:opacity .7s ease, visibility .7s ease;
+    }
+    .boot.done { opacity:0; visibility:hidden; }
+    .boot-inner { width:min(320px,75vw); font:11px var(--mono); letter-spacing:.2em; color:var(--muted); }
+    .boot-top { display:flex; justify-content:space-between; margin-bottom:12px; }
+    .boot-track { height:2px; background:#322b2b; overflow:hidden; }
+    .boot-fill { display:block; height:100%; width:0; background:var(--ember); animation:load 1.05s ease forwards; }
+    @keyframes load { to { width:100%; } }
+    .wrap { width:min(var(--max), calc(100% - 48px)); margin-inline:auto; }
+    .eyebrow { font:10px var(--mono); color:var(--ember); letter-spacing:.22em; text-transform:uppercase; }
+    .site-nav {
+      height:var(--nav-h); position:sticky; top:0; z-index:60;
+      background:rgba(9,9,11,.82); backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner { height:100%; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:11px; font:600 12px var(--mono); letter-spacing:.13em; white-space:nowrap; }
+    .brand-mark { width:27px; height:27px; display:grid; place-items:center; border:1px solid var(--red-hot); color:var(--ember); transform:rotate(-8deg); font:700 13px var(--display); }
+    .nav-links { display:flex; align-items:center; gap:clamp(12px,2vw,27px); }
+    .nav-links a { color:#bcb5aa; font:10px var(--mono); letter-spacing:.08em; transition:color .2s ease; }
+    .nav-links a:hover,.nav-links a.active { color:#fff; }
+    .nav-actions { display:flex; gap:8px; align-items:center; }
+    .tiny-btn { border:1px solid var(--line); background:transparent; color:var(--bone); padding:9px 11px; cursor:pointer; font:10px var(--mono); letter-spacing:.1em; transition:.2s; }
+    .tiny-btn:hover { border-color:var(--ember); color:var(--ember); }
+    .menu-toggle { display:none; }
+    .hero { min-height:calc(100svh - var(--nav-h)); display:grid; align-items:center; position:relative; isolation:isolate; padding:72px 0 86px; }
+    .hero::before {
+      content:""; position:absolute; z-index:-1; width:min(64vw,760px); aspect-ratio:1; right:-12%; top:4%;
+      border-radius:50%; background:radial-gradient(circle, rgba(128,16,31,.24), rgba(90,8,17,.09) 43%, transparent 68%);
+      filter:blur(6px);
+    }
+    .hero-grid { display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:clamp(28px,6vw,90px); }
+    .hero-copy { position:relative; z-index:2; }
+    .hero-kicker { display:flex; align-items:center; gap:12px; margin-bottom:25px; }
+    .signal { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--ember); box-shadow:0 0 12px var(--ember); animation:pulse 1.8s infinite; }
+    @keyframes pulse { 50% { opacity:.35; box-shadow:0 0 3px var(--ember); } }
+    h1 { margin:0; font:clamp(56px,9.2vw,132px)/.88 var(--display); letter-spacing:-.075em; text-transform:uppercase; max-width:850px; }
+    h1 .outline { color:transparent; -webkit-text-stroke:1px rgba(231,223,208,.72); display:block; margin-left:clamp(12px,5vw,72px); }
+    h1 .red { color:var(--red-hot); display:block; text-shadow:5px 4px 0 rgba(69,8,16,.8); }
+    .hero-note { max-width:430px; margin:31px 0 0 clamp(0px,5vw,72px); color:#c1b9ad; font-size:15px; line-height:1.75; }
+    .hero-note strong { color:#fff; font-weight:600; }
+    .hero-buttons { margin:28px 0 0 clamp(0px,5vw,72px); display:flex; flex-wrap:wrap; gap:12px; }
+    .button-main,.button-ghost { display:inline-flex; gap:16px; align-items:center; padding:14px 18px; font:11px var(--mono); letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:transform .2s,background .2s,border .2s; }
+    .button-main { background:var(--red-hot); border:1px solid var(--red-hot); color:#fff; }
+    .button-main:hover { background:#e04737; transform:translateY(-3px); }
+    .button-ghost { border:1px solid var(--line); color:var(--bone); background:transparent; }
+    .button-ghost:hover { border-color:var(--bone); transform:translateY(-3px); }
+    .hero-art { min-height:490px; display:grid; place-items:center; position:relative; }
+    .portrait {
+      position:relative; width:min(100%,420px); aspect-ratio:.78; overflow:hidden; border:1px solid rgba(231,223,208,.22);
+      background:
+        linear-gradient(145deg,transparent 20%,rgba(9,9,11,.2) 40%,rgba(9,9,11,.8) 100%),
+        radial-gradient(ellipse at 48% 27%,#d6c0a7 0 7%,transparent 7.5%),
+        radial-gradient(ellipse at 50% 55%,#32272a 0 24%,transparent 24.5%),
+        linear-gradient(135deg,#381016,#101013 56%,#6e1a22);
+      box-shadow:22px 22px 0 rgba(105,12,24,.24),0 35px 90px rgba(0,0,0,.55);
+      transform:rotate(2deg);
+    }
+    .portrait::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(255,255,255,.045) 15px,transparent 16px); mix-blend-mode:screen; }
+    .portrait::after { content:""; position:absolute; width:140%; height:48%; left:-20%; bottom:-16%; background:var(--void); transform:rotate(-12deg); border-top:1px solid rgba(226,88,50,.65); }
+    .portrait-stamp { position:absolute; top:20px; left:20px; font:10px var(--mono); letter-spacing:.16em; color:#e6d9ca; z-index:2; }
+    .portrait-placeholder { position:absolute; left:24px; right:24px; bottom:30px; z-index:3; font:clamp(16px,2vw,24px)/1.05 var(--display); text-transform:uppercase; }
+    .portrait-placeholder small { display:block; font:10px var(--mono); color:var(--ember); letter-spacing:.16em; margin-bottom:10px; }
+    .orbit { position:absolute; width:110%; aspect-ratio:1; border:1px dashed rgba(231,223,208,.23); border-radius:50%; transform:rotate(-21deg); animation:orbit 32s linear infinite; pointer-events:none; }
+    .orbit::before,.orbit::after { content:""; position:absolute; width:10px; height:10px; background:var(--ember); border-radius:50%; box-shadow:0 0 18px var(--ember); }
+    .orbit::before { top:14%; left:17%; }.orbit::after { bottom:11%; right:19%; width:5px;height:5px;background:var(--bone); }
+    @keyframes orbit { to { transform:rotate(339deg); } }
+    .side-note { position:absolute; right:-13px; bottom:13%; writing-mode:vertical-rl; font:9px var(--mono); letter-spacing:.24em; color:#8b8178; }
+    .hero-index { position:absolute; bottom:28px; left:0; right:0; display:flex; justify-content:space-between; font:9px var(--mono); letter-spacing:.14em; color:#827a72; }
+    .hero-index span:last-child { color:var(--ember); }
+    .ticker { overflow:hidden; border-block:1px solid var(--line); background:#120d0f; transform:rotate(-1deg) scale(1.02); }
+    .ticker-track { display:flex; width:max-content; gap:28px; padding:13px 0; animation:marquee 28s linear infinite; font:12px var(--mono); letter-spacing:.2em; color:#d7cfc2; }
+    .ticker-track b { color:var(--ember); font-weight:400; }
+    @keyframes marquee { to { transform:translateX(-50%); } }
+    section.content-section { padding:clamp(86px,10vw,145px) 0; position:relative; }
+    .section-head { display:grid; grid-template-columns:130px 1fr; gap:20px; align-items:start; margin-bottom:48px; }
+    .section-number { padding-top:12px; font:11px var(--mono); color:var(--ember); letter-spacing:.18em; }
+    .section-title { margin:0; font:clamp(36px,6vw,74px)/.98 var(--display); letter-spacing:-.055em; text-transform:uppercase; }
+    .section-title em { color:var(--red-hot); font-style:normal; }
+    .section-sub { max-width:580px; color:var(--muted); line-height:1.75; margin:15px 0 0; font-size:14px; }
+    .about-layout { display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(28px,6vw,80px); }
+    .about-quote { border-left:2px solid var(--red-hot); padding:8px 0 8px 24px; font:clamp(24px,3vw,38px)/1.15 var(--display); text-transform:uppercase; max-width:430px; }
+    .about-quote span { color:var(--ember); }
+    .about-copy { color:#c4bcb1; line-height:1.9; font-size:15px; }
+    .about-copy p { margin:0 0 16px; }
+    .identity-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:28px; }
+    .identity-item { border:1px solid var(--line); padding:17px; background:rgba(255,255,255,.018); min-height:94px; }
+    .identity-item small { display:block; color:var(--ember); font:9px var(--mono); letter-spacing:.16em; margin-bottom:12px; }
+    .identity-item strong { font:600 13px var(--sans); color:#eee6d9; }
+    .chapter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
+    .chapter {
+      min-height:280px; padding:22px; border:1px solid var(--line); position:relative; overflow:hidden;
+      background:linear-gradient(145deg,rgba(116,17,29,.24),rgba(255,255,255,.012) 56%);
+      transition:transform .25s,border-color .25s;
+    }
+    .chapter:nth-child(2) { background:linear-gradient(145deg,rgba(226,88,50,.13),rgba(255,255,255,.012) 65%); }
+    .chapter:nth-child(3) { background:linear-gradient(145deg,rgba(219,210,190,.1),rgba(255,255,255,.012) 65%); }
+    .chapter:hover { transform:translateY(-6px) rotate(-.5deg); border-color:rgba(226,88,50,.65); }
+    .chapter-index { font:10px var(--mono); color:var(--ember); letter-spacing:.18em; }
+    .chapter h3 { margin:84px 0 9px; font:clamp(23px,3vw,34px)/1 var(--display); text-transform:uppercase; }
+    .chapter p { color:var(--muted); line-height:1.65; font-size:13px; max-width:280px; }
+    .chapter-mark { position:absolute; top:20px; right:18px; width:86px; height:86px; border:1px solid rgba(231,223,208,.22); border-radius:50%; display:grid; place-items:center; color:rgba(231,223,208,.7); font:26px var(--display); transform:rotate(12deg); }
+    .chapter-mark::after { content:""; position:absolute; inset:8px; border:1px dashed rgba(226,88,50,.45); border-radius:50%; }
+    .skills-wrap { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .skill-card { padding:23px; border:1px solid var(--line); background:rgba(255,255,255,.02); }
+    .skill-top { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+    .skill-top strong { font-size:16px; }.skill-top span { color:var(--ember); font:10px var(--mono); }
+    .skill-card p { margin:10px 0 0; color:var(--muted); font-size:13px; line-height:1.6; }
+    .skill-rail { height:3px; margin-top:20px; background:#34292a; overflow:hidden; }
+    .skill-rail i { display:block; width:var(--level,35%); height:100%; background:linear-gradient(90deg,var(--red),var(--ember)); transform-origin:left; }
+    .project-tools { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:23px; }
+    .filter { border:1px solid var(--line); background:transparent; padding:9px 13px; color:#bdb5aa; cursor:pointer; font:10px var(--mono); letter-spacing:.12em; }
+    .filter.active,.filter:hover { background:var(--red); color:#fff; border-color:var(--red); }
+    .project-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .project-card { min-height:300px; border:1px solid var(--line); padding:23px; position:relative; overflow:hidden; background:#111013; display:flex; flex-direction:column; justify-content:space-between; }
+    .project-card[hidden] { display:none; }
+    .project-visual { position:absolute; inset:0 0 30% 0; opacity:.5; background:radial-gradient(circle at 70% 35%,rgba(188,41,45,.65),transparent 32%),linear-gradient(130deg,#2b1015,#101013 65%); }
+    .project-card:nth-child(2) .project-visual { background:repeating-linear-gradient(135deg,rgba(226,88,50,.18) 0 2px,transparent 2px 15px),linear-gradient(130deg,#292226,#0e0e10); }
+    .project-card:nth-child(3) .project-visual { background:radial-gradient(ellipse at 50% 20%,rgba(226,88,50,.42),transparent 45%),linear-gradient(130deg,#161719,#321014); }
+    .project-card:nth-child(4) .project-visual { background:linear-gradient(45deg,transparent 45%,rgba(231,223,208,.16) 46% 47%,transparent 48%),linear-gradient(130deg,#301218,#101013); }
+    .project-meta,.project-bottom { position:relative; z-index:1; }
+    .project-meta { display:flex; justify-content:space-between; font:10px var(--mono); color:#c9bdb0; letter-spacing:.13em; }
+    .project-bottom h3 { margin:0 0 8px; font:clamp(24px,3.6vw,40px)/.98 var(--display); text-transform:uppercase; }
+    .project-bottom p { max-width:420px; margin:0; color:#c6bcb0; line-height:1.6; font-size:13px; }
+    .project-arrow { position:absolute; right:22px; bottom:24px; color:var(--ember); font-size:25px; }
+    .interests { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .interest { border:1px solid var(--line); min-height:190px; padding:19px; position:relative; overflow:hidden; background:linear-gradient(160deg,rgba(115,17,28,.18),transparent 65%); }
+    .interest:nth-child(2n) { transform:translateY(18px); }
+    .interest-icon { color:var(--ember); font-size:24px; }.interest h3 { margin:36px 0 8px; font:19px var(--display); text-transform:uppercase; }
+    .interest p { margin:0; color:var(--muted); font-size:12px; line-height:1.6; }
+    .gallery-grid { display:grid; grid-template-columns:1.15fr .85fr .85fr; grid-auto-rows:180px; gap:10px; }
+    .gallery-tile { position:relative; overflow:hidden; border:1px solid var(--line); background:linear-gradient(135deg,#44121c,#111013 65%); cursor:pointer; text-align:left; color:var(--bone); padding:18px; }
+    .gallery-tile:nth-child(1) { grid-row:span 2; background:radial-gradient(circle at 50% 35%,rgba(220,80,50,.45),transparent 34%),linear-gradient(150deg,#361117,#101013); }
+    .gallery-tile:nth-child(2) { background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(231,223,208,.08) 10px 11px),#211216; }
+    .gallery-tile:nth-child(3) { background:radial-gradient(circle at 70% 25%,rgba(226,88,50,.4),transparent 40%),#141215; }
+    .gallery-tile:nth-child(4) { background:linear-gradient(115deg,#19181b,#51151e); }
+    .gallery-tile:nth-child(5) { background:repeating-linear-gradient(90deg,transparent 0 20px,rgba(226,88,50,.12) 21px 22px),#171316; }
+    .gallery-tile::after { content:""; position:absolute; width:170px;height:170px;border:1px solid rgba(231,223,208,.19); border-radius:50%; right:-70px;bottom:-85px; }
+    .gallery-tile span { position:absolute; left:18px; bottom:16px; z-index:1; font:10px var(--mono); letter-spacing:.14em; }
+    .future-panel { border:1px solid rgba(226,88,50,.4); padding:clamp(25px,5vw,60px); background:radial-gradient(ellipse at 90% 10%,rgba(128,16,31,.35),transparent 40%),#111013; position:relative; overflow:hidden; }
+    .future-panel::after { content:"NEXT"; position:absolute; right:-15px; bottom:-70px; font:clamp(130px,24vw,300px)/1 var(--display); color:rgba(231,223,208,.035); pointer-events:none; }
+    .future-panel h3 { max-width:760px; margin:20px 0; font:clamp(34px,6.4vw,76px)/.98 var(--display); text-transform:uppercase; position:relative; z-index:1; }
+    .future-panel p { max-width:590px; color:#bdb4aa; line-height:1.8; position:relative; z-index:1; }
+    .contact-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; position:relative; z-index:1; }
+    .contact-chip { border:1px solid var(--line); padding:12px 15px; font:10px var(--mono); letter-spacing:.1em; }
+    .contact-chip:hover { border-color:var(--ember); color:var(--ember); }
+    footer { border-top:1px solid var(--line); padding:25px 0 32px; color:#817a73; font:10px var(--mono); letter-spacing:.12em; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .glitching { animation:glitch .48s steps(2,end); }
+    @keyframes glitch { 0%{transform:translate(0)}20%{transform:translate(2px,-1px);filter:hue-rotate(30deg)}40%{transform:translate(-2px,1px)}60%{transform:translate(1px,2px);filter:contrast(1.2)}80%{transform:translate(-1px,-1px)}100%{transform:translate(0)} }
+    .dialog { width:min(650px,calc(100% - 28px)); border:1px solid rgba(226,88,50,.5); color:var(--bone); background:#100e11; padding:0; }
+    .dialog::backdrop { background:rgba(0,0,0,.82); backdrop-filter:blur(6px); }
+    .dialog-inner { padding:30px; }.dialog-inner h3 { font:32px var(--display); text-transform:uppercase; margin:0 0 12px; }.dialog-inner p { color:var(--muted); line-height:1.7; }
+    .dialog-close { float:right; border:1px solid var(--line); color:var(--bone); background:transparent; padding:7px 10px; cursor:pointer; }
+    .cursor-dot,.cursor-ring { position:fixed; top:0; left:0; pointer-events:none; z-index:95; border-radius:50%; opacity:0; }
+    .cursor-dot { width:5px;height:5px;background:var(--ember); }
+    .cursor-ring { width:29px;height:29px;border:1px solid rgba(226,88,50,.65); transition:width .2s,height .2s,opacity .2s; }
+    @media (pointer:fine) { body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring { opacity:1; } body { cursor:none; } a,button { cursor:none; } }
+    @media (max-width:900px) {
+      .nav-links { gap:11px; }.nav-links a { font-size:9px; }
+      .hero-grid { grid-template-columns:1fr .72fr; gap:20px; }.hero-art { min-height:390px; }
+      .portrait { width:min(100%,330px); }.interests { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:700px) {
+      :root { --nav-h:64px; }.wrap { width:min(100% - 34px,var(--max)); }
+      .nav-inner { gap:10px; }.brand { font-size:10px; }
+      .menu-toggle { display:inline-flex; }.nav-links { display:none; position:absolute; top:calc(100% + 1px); left:0; right:0; padding:18px 22px 22px; background:rgba(9,9,11,.97); border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:18px; }
+      .nav-links.open { display:flex; }.nav-links a { font-size:11px; }
+      .hero { padding:58px 0 78px; }.hero-grid { grid-template-columns:1fr; }.hero-art { min-height:350px; order:-1; max-width:430px; width:100%; margin:auto; }.portrait { width:min(78%,310px); }
+      h1 { font-size:clamp(54px,16vw,90px); }.hero-note,.hero-buttons { margin-left:0; }.hero-index { bottom:18px; }
+      .section-head { grid-template-columns:1fr; gap:10px; margin-bottom:30px; }.section-number { padding:0; }
+      .about-layout { grid-template-columns:1fr; }.identity-strip { grid-template-columns:1fr; }
+      .chapter-grid { grid-template-columns:1fr; }.chapter { min-height:225px; }.chapter h3 { margin-top:55px; }
+      .skills-wrap,.project-grid { grid-template-columns:1fr; }.interests { grid-template-columns:1fr 1fr; }.gallery-grid { grid-template-columns:1fr 1fr; grid-auto-rows:145px; }.gallery-tile:nth-child(1) { grid-row:span 2; }
+      .side-note { right:0; }
+    }
+    @media (max-width:420px) {
+      .nav-actions .tiny-btn[data-lang-button] { padding:8px; }
+      .interests { grid-template-columns:1fr 1fr; }.interest { padding:14px; min-height:180px; }
+      .gallery-grid { grid-auto-rows:120px; }.gallery-tile { padding:12px; }.gallery-tile span { left:12px; bottom:12px; font-size:8px; }
+      .contact-chip { font-size:9px; }.footer-inner { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="boot" id="boot" aria-label="Loading">
+    <div class="boot-inner">
+      <div class="boot-top"><span>PERSONAL ARCHIVE</span><span>001</span></div>
+      <div class="boot-track"><i class="boot-fill"></i></div>
+      <p>INITIALIZING THE SIGNAL...</p>
+    </div>
+  </div>
+  <div class="cursor-dot" id="cursorDot"></div><div class="cursor-ring" id="cursorRing"></div>
+
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="Back to top"><span class="brand-mark">//</span><span>PERSONAL ARCHIVE<span style="color:var(--ember)">.001</span></span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about" data-vi="01 / BẢN THỂ" data-en="01 / IDENTITY">01 / BẢN THỂ</a>
+        <a href="#journey" data-vi="02 / HÀNH TRÌNH" data-en="02 / JOURNEY">02 / HÀNH TRÌNH</a>
+        <a href="#skills" data-vi="03 / KỸ NĂNG" data-en="03 / SKILLS">03 / KỸ NĂNG</a>
+        <a href="#projects" data-vi="04 / DỰ ÁN" data-en="04 / PROJECTS">04 / DỰ ÁN</a>
+        <a href="#interests" data-vi="05 / MẢNH GHÉP" data-en="05 / INTERESTS">05 / MẢNH GHÉP</a>
+        <a href="#future" data-vi="06 / PHÍA TRƯỚC" data-en="06 / THE NEXT">06 / PHÍA TRƯỚC</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="tiny-btn" id="signalBtn" type="button" title="Toggle signal distortion">SIGNAL: OFF</button>
+        <button class="tiny-btn" data-lang-button type="button" aria-label="Switch language">VN / EN</button>
+        <button class="tiny-btn menu-toggle" id="menuToggle" type="button" aria-label="Open navigation">MENU +</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker eyebrow"><span class="signal"></span><span data-vi="MỘT THẾ GIỚI ĐANG ĐƯỢC MỞ KHÓA" data-en="A WORLD UNLOCKING ITSELF">MỘT THẾ GIỚI ĐANG ĐƯỢC MỞ KHÓA</span></div>
+          <h1><span class="outline" data-vi="ĐÂY LÀ" data-en="THIS IS">ĐÂY LÀ</span><span class="red" data-vi="[TÊN CỦA BẠN]" data-en="[YOUR NAME]">[TÊN CỦA BẠN]</span><span class="outline" data-vi="TRONG NHIỀU" data-en="IN MANY">TRONG NHIỀU</span><span data-vi="TẦN SỐ." data-en="FREQUENCIES.">TẦN SỐ.</span></h1>
+          <p class="hero-note" data-vi="Một hồ sơ cá nhân không đứng yên — nơi những ý tưởng, kỹ năng, dự án và mảnh ghép khác nhau cùng tồn tại. Nội dung cá nhân sẽ được hoàn thiện từ tài liệu bạn cung cấp." data-en="A personal archive in motion — where ideas, skills, projects and different fragments coexist. Your personal story will be added from the document you provide.">Một hồ sơ cá nhân không đứng yên — nơi những ý tưởng, kỹ năng, dự án và mảnh ghép khác nhau cùng tồn tại. Nội dung cá nhân sẽ được hoàn thiện từ tài liệu bạn cung cấp.</p>
+          <div class="hero-buttons">
+            <a class="button-main" href="#about"><span data-vi="KHÁM PHÁ HỒ SƠ" data-en="ENTER THE ARCHIVE">KHÁM PHÁ HỒ SƠ</span><span>↘</span></a>
+            <a class="button-ghost" href="#projects"><span data-vi="XEM DỰ ÁN" data-en="VIEW PROJECTS">XEM DỰ ÁN</span><span>↗</span></a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="orbit"></div>
+          <div class="portrait">
+            <span class="portrait-stamp">FILE 001 / PORTRAIT SLOT</span>
+            <div class="portrait-placeholder"><small>IMAGE NOT INSERTED</small><span data-vi="CHÂN DUNG<br>ĐANG CHỜ" data-en="PORTRAIT<br>PENDING">CHÂN DUNG<br>ĐANG CHỜ</span></div>
+          </div>
+          <span class="side-note">NOT A STATIC PROFILE — KEEP EXPLORING —</span>
+        </div>
+      </div>
+      <div class="wrap hero-index"><span>ARCHIVE / 001 — PERSONAL UNIVERSE</span><span>SCROLL TO DECODE ↓</span></div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track">
+      <span>STAY STRANGE</span><b>✳</b><span>MAKE SOMETHING</span><b>✳</b><span>KEEP MOVING</span><b>✳</b><span>BE YOUR OWN SIGNAL</span><b>✳</b><span>STAY STRANGE</span><b>✳</b><span>MAKE SOMETHING</span><b>✳</b><span>KEEP MOVING</span><b>✳</b><span>BE YOUR OWN SIGNAL</span><b>✳</b>
+    </div></div>
+
+    <section class="content-section" id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-number">01 / IDENTITY</div>
+          <div><h2 class="section-title" data-vi="AI ĐANG Ở <em>PHÍA SAU</em> MÀN HÌNH?" data-en="WHO'S <em>BEHIND</em> THE SCREEN?">AI ĐANG Ở <em>PHÍA SAU</em> MÀN HÌNH?</h2><p class="section-sub" data-vi="Không chỉ là vài dòng giới thiệu. Đây là nơi câu chuyện của bạn bắt đầu." data-en="More than a short bio. This is where your story begins.">Không chỉ là vài dòng giới thiệu. Đây là nơi câu chuyện của bạn bắt đầu.</p></div>
+        </div>
+        <div class="about-layout reveal">
+          <div class="about-quote" data-vi="“MÌNH KHÔNG PHẢI MỘT PHIÊN BẢN <span>CỐ ĐỊNH.</span>”" data-en="“I AM NOT A <span>FINISHED</span> VERSION.”">“MÌNH KHÔNG PHẢI MỘT PHIÊN BẢN <span>CỐ ĐỊNH.</span>”</div>
+          <div class="about-copy"><p data-vi="Đoạn giới thiệu cá nhân sẽ được biên tập từ tài liệu của bạn — giữ đúng giọng điệu, cá tính và những điều bạn muốn công khai." data-en="Your personal introduction will be written from your document, keeping your voice, personality and the details you choose to share.">Đoạn giới thiệu cá nhân sẽ được biên tập từ tài liệu của bạn — giữ đúng giọng điệu, cá tính và những điều bạn muốn công khai.</p><p data-vi="Những thông tin chưa có sẽ được để trống hoặc ẩn đi, không tự tạo ra dữ kiện." data-en="Anything not provided will stay blank or hidden. No personal details will be invented.">Những thông tin chưa có sẽ được để trống hoặc ẩn đi, không tự tạo ra dữ kiện.</p></div>
+        </div>
+        <div class="identity-strip reveal">
+          <div class="identity-item"><small>01 / NAME</small><strong>[Tên hiển thị]</strong></div>
+          <div class="identity-item"><small>02 / CURRENT WORLD</small><strong>[Những điều bạn đang theo đuổi]</strong></div>
+          <div class="identity-item"><small>03 / SIGNATURE</small><strong>[Một câu nói đại diện]</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="journey">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-number">02 / JOURNEY</div>
+          <div><h2 class="section-title" data-vi="NHỮNG <em>MẢNH</em> CỦA MỘT HÀNH TRÌNH" data-en="FRAGMENTS OF A <em>JOURNEY</em>">NHỮNG <em>MẢNH</em> CỦA MỘT HÀNH TRÌNH</h2><p class="section-sub" data-vi="Ba chương được đặt tên riêng cho câu chuyện của bạn: khởi đầu, thử nghiệm và trưởng thành." data-en="Three original chapters for your story: origins, experiments and becoming.">Ba chương được đặt tên riêng cho câu chuyện của bạn: khởi đầu, thử nghiệm và trưởng thành.</p></div>
+        </div>
+        <div class="chapter-grid reveal">
+          <article class="chapter"><span class="chapter-index">CHAPTER 01 / ORIGIN</span><span class="chapter-mark">01</span><h3>THE ORIGIN</h3><p data-vi="Những điểm bắt đầu, kỷ niệm và điều đã góp phần tạo nên bạn hôm nay." data-en="The beginnings, memories and experiences that shaped who you are today.">Những điểm bắt đầu, kỷ niệm và điều đã góp phần tạo nên bạn hôm nay.</p></article>
+          <article class="chapter"><span class="chapter-index">CHAPTER 02 / EXPERIMENT</span><span class="chapter-mark">02</span><h3>THE EXPERIMENT</h3><p data-vi="Những lần thử sức, dự án, sở thích mới và cả những điều bạn đang học." data-en="New challenges, projects, interests and everything you are learning.">Những lần thử sức, dự án, sở thích mới và cả những điều bạn đang học.</p></article>
+          <article class="chapter"><span class="chapter-index">CHAPTER 03 / BECOMING</span><span class="chapter-mark">03</span><h3>THE BECOMING</h3><p data-vi="Những thay đổi, bài học và phiên bản mà bạn đang hướng đến." data-en="The changes, lessons and the person you are working towards becoming.">Những thay đổi, bài học và phiên bản mà bạn đang hướng đến.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="skills">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-number">03 / SKILLS</div>
+          <div><h2 class="section-title" data-vi="NHỮNG THỨ MÌNH <em>CÓ THỂ LÀM</em>" data-en="THINGS I CAN <em>DO</em>">NHỮNG THỨ MÌNH <em>CÓ THỂ LÀM</em></h2><p class="section-sub" data-vi="Kỹ năng sẽ được phân nhóm theo lĩnh vực, kèm mức độ tự đánh giá và sản phẩm minh chứng nếu có." data-en="Skills will be grouped by discipline, with self-assessed levels and examples where available.">Kỹ năng sẽ được phân nhóm theo lĩnh vực, kèm mức độ tự đánh giá và sản phẩm minh chứng nếu có.</p></div>
+        </div>
+        <div class="skills-wrap reveal">
+          <article class="skill-card"><div class="skill-top"><strong>LANGUAGES</strong><span>ADD DETAILS ↗</span></div><p data-vi="Ngoại ngữ và khả năng sử dụng trong học tập, giao tiếp." data-en="Languages and how you use them in learning and communication.">Ngoại ngữ và khả năng sử dụng trong học tập, giao tiếp.</p><div class="skill-rail"><i style="--level:35%"></i></div></article>
+          <article class="skill-card"><div class="skill-top"><strong>TECH & CODE</strong><span>ADD DETAILS ↗</span></div><p data-vi="Lập trình, công nghệ và những công cụ số bạn đang khám phá." data-en="Coding, technology and digital tools you are exploring.">Lập trình, công nghệ và những công cụ số bạn đang khám phá.</p><div class="skill-rail"><i style="--level:35%"></i></div></article>
+          <article class="skill-card"><div class="skill-top"><strong>CREATIVE TOOLS</strong><span>ADD DETAILS ↗</span></div><p data-vi="Thiết kế, chỉnh sửa hình ảnh, trình bày và sáng tạo nội dung." data-en="Design, image editing, presenting and content creation.">Thiết kế, chỉnh sửa hình ảnh, trình bày và sáng tạo nội dung.</p><div class="skill-rail"><i style="--level:35%"></i></div></article>
+          <article class="skill-card"><div class="skill-top"><strong>PEOPLE & IDEAS</strong><span>ADD DETAILS ↗</span></div><p data-vi="Giao tiếp, làm việc nhóm, nghiên cứu và giải quyết vấn đề." data-en="Communication, teamwork, research and problem-solving.">Giao tiếp, làm việc nhóm, nghiên cứu và giải quyết vấn đề.</p><div class="skill-rail"><i style="--level:35%"></i></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="projects">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-number">04 / PROJECTS</div>
+          <div><h2 class="section-title" data-vi="NHỮNG THỨ MÌNH <em>ĐÃ TẠO RA</em>" data-en="THINGS I'VE <em>MADE</em>">NHỮNG THỨ MÌNH <em>ĐÃ TẠO RA</em></h2><p class="section-sub" data-vi="Một nơi dành cho website, bài thuyết trình, sản phẩm học tập và những thử nghiệm sáng tạo." data-en="A home for websites, presentations, school work and creative experiments.">Một nơi dành cho website, bài thuyết trình, sản phẩm học tập và những thử nghiệm sáng tạo.</p></div>
+        </div>
+        <div class="project-tools reveal" role="group" aria-label="Project filters">
+          <button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="web">WEB</button><button class="filter" data-filter="presentation">PRESENTATION</button><button class="filter" data-filter="creative">CREATIVE</button>
+        </div>
+        <div class="project-grid reveal">
+          <article class="project-card" data-category="web"><div class="project-visual"></div><div class="project-meta"><span>PROJECT / 001</span><span>WEB</span></div><div class="project-bottom"><h3>[PROJECT NAME]</h3><p data-vi="Mô tả ngắn về mục tiêu, vai trò và điều bạn đã học được." data-en="A short note about the goal, your role and what you learned.">Mô tả ngắn về mục tiêu, vai trò và điều bạn đã học được.</p></div><span class="project-arrow">↗</span></article>
+          <article class="project-card" data-category="presentation"><div class="project-visual"></div><div class="project-meta"><span>PROJECT / 002</span><span>PRESENTATION</span></div><div class="project-bottom"><h3>[PROJECT NAME]</h3><p data-vi="Mô tả ngắn về nội dung, cách thực hiện và phần bạn phụ trách." data-en="A short note about the topic, execution and your contribution.">Mô tả ngắn về nội dung, cách thực hiện và phần bạn phụ trách.</p></div><span class="project-arrow">↗</span></article>
+          <article class="project-card" data-category="creative"><div class="project-visual"></div><div class="project-meta"><span>PROJECT / 003</span><span>CREATIVE</span></div><div class="project-bottom"><h3>[PROJECT NAME]</h3><p data-vi="Một sản phẩm hoặc thử nghiệm thể hiện cách bạn suy nghĩ và sáng tạo." data-en="A creation or experiment that shows how you think and make things.">Một sản phẩm hoặc thử nghiệm thể hiện cách bạn suy nghĩ và sáng tạo.</p></div><span class="project-arrow">↗</span></article>
+          <article class="project-card" data-category="web"><div class="project-visual"></div><div class="project-meta"><span>PROJECT / 004</span><span>WEB</span></div><div class="project-bottom"><h3>[PROJECT NAME]</h3><p data-vi="Dự án khác sẽ được thêm sau khi đối chiếu thông tin và đường dẫn." data-en="Another project will be added after checking its details and link.">Dự án khác sẽ được thêm sau khi đối chiếu thông tin và đường dẫn.</p></div><span class="project-arrow">↗</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="interests">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-number">05 / INTERESTS</div>
+          <div><h2 class="section-title" data-vi="NHỮNG <em>MẢNH GHÉP</em> KHÁC" data-en="OTHER <em>FRAGMENTS</em>">NHỮNG <em>MẢNH GHÉP</em> KHÁC</h2><p class="section-sub" data-vi="Âm nhạc, hình ảnh, sở thích và những thứ khiến thế giới của bạn có màu sắc riêng." data-en="Music, visuals, interests and the things that make your world feel like yours.">Âm nhạc, hình ảnh, sở thích và những thứ khiến thế giới của bạn có màu sắc riêng.</p></div>
+        </div>
+        <div class="interests reveal">
+          <article class="interest"><span class="interest-icon">♫</span><h3>SOUND</h3><p data-vi="Thể loại nhạc, nghệ sĩ và âm thanh bạn luôn quay lại." data-en="Genres, artists and sounds you keep coming back to.">Thể loại nhạc, nghệ sĩ và âm thanh bạn luôn quay lại.</p></article>
+          <article class="interest"><span class="interest-icon">◈</span><h3>VISUALS</h3><p data-vi="Phim, nhiếp ảnh, thiết kế và những hình ảnh truyền cảm hứng." data-en="Film, photography, design and visuals that inspire you.">Phim, nhiếp ảnh, thiết kế và những hình ảnh truyền cảm hứng.</p></article>
+          <article class="interest"><span class="interest-icon">⌘</span><h3>TECH</h3><p data-vi="Công nghệ, công cụ và ý tưởng bạn thích khám phá." data-en="Technology, tools and ideas you like to explore.">Công nghệ, công cụ và ý tưởng bạn thích khám phá.</p></article>
+          <article class="interest"><span class="interest-icon">✳</span><h3>OFFLINE</h3><p data-vi="Những sở thích và khoảnh khắc ngoài màn hình." data-en="Interests and moments away from the screen.">Những sở thích và khoảnh khắc ngoài màn hình.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="gallery">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-number">06 / GALLERY</div>
+          <div><h2 class="section-title" data-vi="KHO LƯU TRỮ <em>HÌNH ẢNH</em>" data-en="THE VISUAL <em>ARCHIVE</em>">KHO LƯU TRỮ <em>HÌNH ẢNH</em></h2><p class="section-sub" data-vi="Những bức ảnh bạn chọn để kể câu chuyện của mình. Nhấn vào từng khung để xem ghi chú." data-en="Images you choose to tell your story. Select a frame to view its note.">Những bức ảnh bạn chọn để kể câu chuyện của mình. Nhấn vào từng khung để xem ghi chú.</p></div>
+        </div>
+        <div class="gallery-grid reveal">
+          <button class="gallery-tile" data-caption="Portrait — ảnh chân dung sẽ được thêm tại đây."><span>IMAGE 001 / PORTRAIT</span></button>
+          <button class="gallery-tile" data-caption="Everyday — một khoảnh khắc thường ngày bạn muốn lưu lại."><span>IMAGE 002 / EVERYDAY</span></button>
+          <button class="gallery-tile" data-caption="Memory — một kỷ niệm đáng nhớ."><span>IMAGE 003 / MEMORY</span></button>
+          <button class="gallery-tile" data-caption="Behind the scenes — góc làm việc hoặc quá trình sáng tạo."><span>IMAGE 004 / PROCESS</span></button>
+          <button class="gallery-tile" data-caption="Somewhere — một nơi hoặc khoảnh khắc có ý nghĩa với bạn."><span>IMAGE 005 / SOMEWHERE</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="future">
+      <div class="wrap">
+        <div class="future-panel reveal">
+          <span class="eyebrow">07 / THE NEXT FREQUENCY</span>
+          <h3 data-vi="MÌNH VẪN ĐANG <em style='color:var(--ember);font-style:normal'>TRỞ THÀNH.</em>" data-en="STILL <em style='color:var(--ember);font-style:normal'>BECOMING.</em>">MÌNH VẪN ĐANG <em style="color:var(--ember);font-style:normal">TRỞ THÀNH.</em></h3>
+          <p data-vi="Mục tiêu, ước mơ và những điều bạn muốn thử trong tương lai sẽ xuất hiện ở đây — không cần phải có một câu trả lời hoàn hảo ngay từ bây giờ." data-en="Your goals, dreams and things you want to try next will live here. You don't need to have every answer figured out today.">Mục tiêu, ước mơ và những điều bạn muốn thử trong tương lai sẽ xuất hiện ở đây — không cần phải có một câu trả lời hoàn hảo ngay từ bây giờ.</p>
+          <div class="contact-row"><a href="#home" class="contact-chip" data-vi="QUAY LẠI ĐẦU TRANG ↑" data-en="BACK TO THE TOP ↑">QUAY LẠI ĐẦU TRANG ↑</a><button class="contact-chip" id="glitchBtn" type="button" style="background:transparent;color:var(--bone)">DISTURB THE SIGNAL ✳</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="contact" style="padding-top:25px">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-number">08 / CONNECTION</div>
+          <div><h2 class="section-title" data-vi="GIỮ LIÊN LẠC <em>NHA.</em>" data-en="KEEP IN <em>TOUCH.</em>">GIỮ LIÊN LẠC <em>NHA.</em></h2><p class="section-sub" data-vi="Các liên kết công khai sẽ được thêm theo lựa chọn của bạn." data-en="Public links will be added based on what you choose to share.">Các liên kết công khai sẽ được thêm theo lựa chọn của bạn.</p></div>
+        </div>
+        <div class="contact-row reveal"><span class="contact-chip">GITHUB / [USERNAME]</span><span class="contact-chip">EMAIL / [PUBLIC EMAIL]</span><span class="contact-chip">SOCIAL / [OPTIONAL]</span></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="galleryDialog"><div class="dialog-inner"><button class="dialog-close" id="dialogClose" type="button">CLOSE ×</button><span class="eyebrow">ARCHIVE NOTE</span><h3>IMAGE FRAGMENT</h3><p id="dialogText"></p></div></dialog>
+  <footer><div class="wrap footer-inner"><span>PERSONAL ARCHIVE.001 — AN ORIGINAL PERSONAL PORTFOLIO</span><span>BUILT TO KEEP EVOLVING / © <span id="year"></span></span></div></footer>
+
+  <script>
+    (() => {
+      const $ = (s, root=document) => root.querySelector(s);
+      const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+      const boot = $('#boot');
+      window.addEventListener('load', () => setTimeout(() => boot?.classList.add('done'), 850));
+      if (document.readyState === 'complete') setTimeout(() => boot?.classList.add('done'), 850);
+
+      $('#year').textContent = new Date().getFullYear();
+
+      const progress = $('#progress');
+      const updateProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+      };
+      window.addEventListener('scroll', updateProgress, {passive:true});
+      updateProgress();
+
+      const navLinks = $$('.nav-links a');
+      const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+        });
+      }, {rootMargin:'-35% 0px -55% 0px'});
+      ['about','journey','skills','projects','interests','future'].forEach(id => {
+        const section = document.getElementById(id);
+        if (section) navObserver.observe(section);
+      });
+
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {threshold:.12});
+      $$('.reveal').forEach(el => revealObserver.observe(el));
+
+      const menuToggle = $('#menuToggle');
+      const nav = $('#navLinks');
+      menuToggle?.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        menuToggle.textContent = open ? 'MENU ×' : 'MENU +';
+      });
+      navLinks.forEach(link => link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuToggle.textContent = 'MENU +';
+      }));
+
+      let language = 'vi';
+      const langButton = $('[data-lang-button]');
+      langButton?.addEventListener('click', () => {
+        language = language === 'vi' ? 'en' : 'vi';
+        document.documentElement.lang = language;
+        $$('[data-vi][data-en]').forEach(el => el.innerHTML = el.dataset[language]);
+        langButton.textContent = language === 'vi' ? 'VN / EN' : 'EN / VN';
+      });
+
+      const signalBtn = $('#signalBtn');
+      signalBtn?.addEventListener('click', () => {
+        const active = document.body.classList.toggle('signal-mode');
+        signalBtn.textContent = active ? 'SIGNAL: ON' : 'SIGNAL: OFF';
+        document.body.style.setProperty('--line', active ? 'rgba(226,88,50,.34)' : 'rgba(231,223,208,.19)');
+        document.body.classList.toggle('glitching', active);
+        setTimeout(() => document.body.classList.remove('glitching'), 520);
+      });
+
+      $$('.filter').forEach(button => button.addEventListener('click', () => {
+        $$('.filter').forEach(item => item.classList.toggle('active', item === button));
+        const filter = button.dataset.filter;
+        $$('.project-card').forEach(card => card.hidden = filter !== 'all' && card.dataset.category !== filter);
+      }));
+
+      const dialog = $('#galleryDialog');
+      const dialogText = $('#dialogText');
+      $$('.gallery-tile').forEach(tile => tile.addEventListener('click', () => {
+        dialogText.textContent = tile.dataset.caption || 'A fragment of this personal archive.';
+        dialog?.showModal();
+      }));
+      $('#dialogClose')?.addEventListener('click', () => dialog?.close());
+      dialog?.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
+
+      $('#glitchBtn')?.addEventListener('click', () => {
+        document.body.classList.remove('glitching');
+        void document.body.offsetWidth;
+        document.body.classList.add('glitching');
+        setTimeout(() => document.body.classList.remove('glitching'), 520);
+      });
+
+      if (window.matchMedia('(pointer:fine)').matches) {
+        const dot = $('#cursorDot'), ring = $('#cursorRing');
+        let x = innerWidth/2, y = innerHeight/2, rx = x, ry = y;
+        document.body.classList.add('cursor-ready');
+        window.addEventListener('pointermove', event => {
+          x = event.clientX; y = event.clientY;
+          dot.style.transform = 'translate('+(x-2.5)+'px,'+(y-2.5)+'px)';
+        }, {passive:true});
+        const animateRing = () => {
+          rx += (x-rx)*.16; ry += (y-ry)*.16;
+          ring.style.transform = 'translate('+(rx-14.5)+'px,'+(ry-14.5)+'px)';
+          requestAnimationFrame(animateRing);
+        };
+        animateRing();
+        $$('a,button').forEach(el => {
+          el.addEventListener('pointerenter', () => { ring.style.width='43px'; ring.style.height='43px'; });
+          el.addEventListener('pointerleave', () => { ring.style.width='29px'; ring.style.height='29px'; });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
